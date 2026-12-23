@@ -1,0 +1,18 @@
+DESIGN MARKUP, NOT COMPILED. Plain-text component descriptor summary for NWDS. Not valid NWDS XML.
+
+Component:        Operations
+Package:          com.pi.wd.operations
+Component controller: OperationsComponent (OperationsComponent.java)
+Public interface (IPublicOperations): setSession(UiSession), getSession()
+Windows:          OperationsWindow (plugs OperationsView)
+Views:            OperationsView
+Library needed:   com.pi.web and com.pi.* (back end, including com.pi.jobs.JobService for Result)
+
+Context of OperationsView:
+  Ui           (singleton)  SubmitEnabled boolean, SignedIn boolean
+  Jobs         (table)      Name (filled from AppGateway.jobNames())
+  JobResults   (table)      runId, jobName, status, processed, failedItems, message
+
+Actions: LoadJobs, RunSelected, RunSequence
+Gateway calls: jobNames (static), runJob, runSequence (job order from AppConfig.jobSequence())
+Permission: JOB_RUN (checked by the back end)

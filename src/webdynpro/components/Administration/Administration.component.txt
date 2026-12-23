@@ -1,0 +1,33 @@
+DESIGN MARKUP, NOT COMPILED. Plain-text component descriptor summary for NWDS. Not valid NWDS XML.
+
+Component:        Administration
+Package:          com.pi.wd.administration
+Component controller: AdministrationComponent (AdministrationComponent.java)
+Public interface (IPublicAdministration): setSession(UiSession), getSession()
+Windows:          AdministrationWindow (plugs AdministrationView)
+Views:            AdministrationView
+Library needed:   com.pi.web and com.pi.* (back end, including com.pi.services.AdminService for NewUser)
+
+Context of AdministrationView:
+  Ui              (singleton)  SubmitEnabled boolean, SignedIn boolean
+  Users           (table)      username, display_name, role_code, active, failed_attempts, must_change_password, locked_until
+  Roles           (table)      role_code, description, permission_count
+  NewUser         (singleton)  Username, DisplayName, RoleCode
+  Setting         (singleton)  Key, Value
+  Rate            (singleton)  TerritoryCode, ConstructionCode, RateBp
+  RatingFactors   (table)      territory_code, construction_code, base_rate_bp
+  SystemInfo      (table)      Name, Value
+  AuditFilter     (singleton)  Actor, Entity, Outcome
+  AuditRows       (table)      id, occurred_at, actor, action_code, entity, entity_id, outcome, detail, correlation_id
+  ErrorRows       (table)      same columns as AuditRows
+  JobHistoryFilter (singleton) MaxRows
+  JobRuns         (table)      id, job_name, as_of_date, status, processed_count, message, started_at, finished_at
+
+Actions: LoadUsers, CreateUser, Activate, Deactivate, ResetPassword, UpdateSetting, LoadRatings, SetBaseRate,
+         SystemInfo, AuditSearch, JobHistory, ErrorLog
+
+Gateway calls: listUsers, listRoles, createUser, setUserActive, resetPassword, updateSetting, ratingFactors,
+               setBaseRate, systemInfo, auditSearch, errorLog, jobHistory
+
+Temporary passwords: createUser and resetPassword return them. They are shown once in the user message only.
+Nothing else in the component stores them.

@@ -1,0 +1,22 @@
+DESIGN MARKUP, NOT COMPILED. Layout description for ReinsuranceView.
+
+Root: TransparentContainer, MatrixLayout. Visible when Ui.SignedIn = true.
+
+Section "Treaties"
+  Button  "Load treaties"        onAction LoadTreaties
+  Table   Treaties               lead selection on; utilisation_bp displayed as basis points (a bar gauge is optional)
+  Button  "Activate"             onAction Activate,   enabled Ui.SubmitEnabled
+  Button  "Deactivate"           onAction Deactivate, enabled Ui.SubmitEnabled
+  Button  "Show cessions and utilisation"  onAction ShowCessions
+
+Section "Create treaty" (bound to NewTreaty)
+  InputField Code, Name, Capacity (currency units), CessionBp (basis points), EffectiveFrom, EffectiveTo (yyyy-MM-dd)
+  Button  "Create treaty"        onAction CreateTreaty, enabled Ui.SubmitEnabled
+
+Section "Cessions of the selected treaty"
+  Table   Cessions               node Cessions
+Section "Utilisation"
+  Table   Utilisation            node Utilisation; Name and Value
+
+Duplicate submission: ViewSupport.run() blocks a re-entrant call and sets Ui.SubmitEnabled = false during the call.
+The back end rejects a treaty code that already exists.

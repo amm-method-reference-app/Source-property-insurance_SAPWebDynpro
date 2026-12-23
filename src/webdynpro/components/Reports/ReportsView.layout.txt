@@ -1,0 +1,25 @@
+DESIGN MARKUP, NOT COMPILED. Layout description for ReportsView.
+
+Root: MatrixLayout. Visible when the Shell shows this area (the Shell only renders areas for a signed-in user).
+
+Section "Filter"
+  DropDown    Filter.Status      blank, or a policy or claim status (validated by the back end)
+  InputField  Filter.FromDate    yyyy-MM-dd, optional
+  InputField  Filter.ToDate      yyyy-MM-dd, optional
+  Note: the status and dates apply to POLICIES and CLAIMS. AGING and COMMISSIONS ignore them.
+
+Section "Report"
+  Table   ReportList       lead selection on, columns Name and Description
+  Button  "Run selected"   onAction RunSelected, enabled Ui.SubmitEnabled
+  Button  "Export CSV"     onAction ExportCsv, enabled Ui.SubmitEnabled
+
+Section "Results": one table per report. Only the table for the last run has rows.
+  Table   PolicyRows       visible when it has rows
+  Table   ClaimRows
+  Table   AgingRows
+  Table   CommissionRows
+
+Section "CSV export"
+  TextArea  Csv.Text       read only, rows of the export; monospaced, scrollable, about 12 lines
+
+Money columns (*_cents, reserve, paid, recovery) are shown as currency text by WdAdapter.display.

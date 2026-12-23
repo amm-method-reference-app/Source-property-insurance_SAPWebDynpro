@@ -1,0 +1,26 @@
+# Build output and test scratch databases
+build/
+out/
+scripts/out/
+
+# Local demo data, logs and generated credentials (never commit)
+data/
+logs/
+local/
+derby.log
+*.log
+
+# Local overrides of deployment configuration
+config/pi.properties
+
+# Local tool downloads and archives
+*.zip
+*.jar
+*.class
+
+# Editor and OS noise
+.idea/
+*.iml
+.vscode/
+Thumbs.db
+*.tmp

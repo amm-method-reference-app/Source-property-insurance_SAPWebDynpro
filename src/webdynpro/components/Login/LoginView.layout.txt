@@ -1,0 +1,22 @@
+DESIGN MARKUP, NOT COMPILED. Layout description for LoginView.
+
+Root container: TransparentContainer, layout MatrixLayout, 2 columns.
+
+Group "Sign in"  (visible when Ui.SignedIn = false)
+  Label + InputField   Username          value = Form.Username
+  Label + InputField   Password          value = Form.Password, passwordField = true
+  Button               "Sign in"         onAction = Login, enabled = Ui.SubmitEnabled
+  Note: the generic message "Invalid username or password" comes from the back end for every failure kind.
+
+Group "Change password"  (visible when Ui.SignedIn = true)
+  Label + InputField   Current password  value = Form.OldPassword, passwordField = true
+  Label + InputField   New password      value = Form.NewPassword, passwordField = true
+  Label + InputField   Confirm new       value = Form.ConfirmPassword, passwordField = true
+  Button               "Change password" onAction = ChangePassword, enabled = Ui.SubmitEnabled
+  Button               "Sign out"        onAction = Logout, enabled = Ui.SubmitEnabled
+
+Duplicate submission: ViewSupport.run() sets Ui.SubmitEnabled = false while the call runs and rejects a re-entrant
+call. Because Web Dynpro renders after the action returns, the disabled state is a visual hint only. The busy guard
+and the back end are the real protection. The exact enabled-binding behaviour is to be confirmed in NWDS.
+
+Password hygiene: every password attribute is cleared in a finally block; none is shown, logged or kept.

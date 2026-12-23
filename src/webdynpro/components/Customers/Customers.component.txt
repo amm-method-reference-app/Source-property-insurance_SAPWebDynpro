@@ -1,0 +1,26 @@
+DESIGN MARKUP, NOT COMPILED. Plain-text component descriptor summary for NWDS. Not valid NWDS XML.
+
+Component:        Customers
+Package:          com.pi.wd.customers
+Component controller: CustomersComponent (CustomersComponent.java) - holds the session token, no data
+Public interface (IPublicCustomers): setSession(UiSession), getSession()
+Windows:          CustomersWindow (plugs CustomersView)
+Views:            CustomersView
+Used components:  none. The Shell pushes the session in.
+Library needed:   com.pi.web (AppGateway, ViewSupport, WdAdapter) and the back end com.pi.* in the same DC or a shared library.
+
+Context of CustomersView:
+  Ui             (singleton)  SubmitEnabled boolean, SignedIn boolean
+  Search         (singleton)  Text String
+  Customers      (table)      id, customer_no, full_name, email, phone, status
+  NewCustomer    (singleton)  FullName, Email, Phone
+  EditCustomer   (singleton)  Id, FullName, Email, Phone, Status
+  Properties     (table)      id, address_line, postcode, territory_code, construction_code, year_built,
+                              replacement_cost_cents, flood_zone
+  NewProperty    (singleton)  AddressLine, Postcode, Territory, Construction, YearBuilt, ReplacementCost, FloodZone boolean
+  History        (table)      id, policy_no, status, coverage_limit_cents, annual_premium_cents, effective_date,
+                              expiry_date, address_line
+
+Actions: Search, Select, Create, Save, AddProperty, LoadHistory
+Gateway calls: searchCustomers, getCustomer, createCustomer, updateCustomer, listProperties, addProperty,
+               customerHistory

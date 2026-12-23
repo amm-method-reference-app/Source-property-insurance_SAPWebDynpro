@@ -1,0 +1,18 @@
+DESIGN MARKUP, NOT COMPILED. Plain-text component descriptor summary for NWDS. Not valid NWDS XML.
+
+Component:        Login
+Package:          com.pi.wd.login
+Component controller: LoginComponent (LoginComponent.java)
+Public interface (IPublicLogin): setListener(SessionListener), getSession(), setSession(UiSession)
+Windows:          LoginWindow  (plugs LoginView; default and only view)
+Views:            LoginView
+Used components:  none
+Events/Plugs:     none (callbacks go through SessionListener, a plain Java interface)
+Library needed:   com.pi.web gateway classes and the back end (com.pi.*) in the same DC or a shared library.
+
+Context of LoginView:
+  Ui     (singleton)  SubmitEnabled boolean, SignedIn boolean
+  Form   (singleton)  Username String, Password String, OldPassword String, NewPassword String, ConfirmPassword String
+
+Actions of LoginView: Login, ChangePassword, Logout
+Messages: IWDMessageManager of the component, shown in the Shell message area.

@@ -1,0 +1,10 @@
+# Deployment settings for the synthetic property-insurance demo.
+# Copy to config/pi.properties to override. Paths are relative to the project folder unless absolute.
+# No database credentials belong here: the embedded Derby database has no network listener.
+# Business settings (limits, thresholds, lockout) live in the config_setting table.
+
+db.directory=data/pidb
+db.schema_file=db/schema.sql
+log.directory=logs
+seed.credentials_file=local/demo-credentials.txt
+jobs.sequence=EXPIRATION,RENEWAL,PAYMENT,FRAUD,RESERVE

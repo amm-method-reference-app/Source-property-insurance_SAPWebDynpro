@@ -1,0 +1,17 @@
+DESIGN MARKUP, NOT COMPILED. Layout description for OperationsView.
+
+Root: MatrixLayout. The Shell shows this area only to users with JOB_RUN.
+
+Section "Jobs"
+  Button  "Load job list"        onAction LoadJobs
+  Table   Jobs                   lead selection on, column Name (EXPIRATION, RENEWAL, PAYMENT, FRAUD, RESERVE)
+  Button  "Run selected job"     onAction RunSelected, enabled Ui.SubmitEnabled
+  Button  "Run full batch sequence"  onAction RunSequence, enabled Ui.SubmitEnabled
+  Note: the full sequence runs the jobs one after another in the configured order and can take a while. The
+  button stays disabled until the call returns.
+
+Section "Results"
+  Table   JobResults             runId, jobName, status, processed, failedItems, message
+  Note: failedItems above zero means some items were skipped; read the message column for the reason.
+
+Duplicate submission: ViewSupport.run() blocks a re-entrant call and sets Ui.SubmitEnabled = false during the call.

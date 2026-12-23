@@ -1,0 +1,23 @@
+DESIGN MARKUP, NOT COMPILED. Plain-text component descriptor summary for NWDS. Not valid NWDS XML.
+
+Component:        Policies
+Package:          com.pi.wd.policies
+Component controller: PoliciesComponent (PoliciesComponent.java) - holds the session token, no data
+Public interface (IPublicPolicies): setSession(UiSession), getSession()
+Windows:          PoliciesWindow (plugs PoliciesView)
+Views:            PoliciesView
+Library needed:   com.pi.web and com.pi.* (back end) in the same DC or a shared library.
+
+Context of PoliciesView:
+  Ui        (singleton)  SubmitEnabled boolean, SignedIn boolean
+  Search    (singleton)  Status String (blank = all), Text String
+  Policies  (table)      id, policy_no, customer_name, status, coverage_limit_cents, annual_premium_cents,
+                         effective_date, expiry_date
+  Quote     (singleton)  PropertyId, Limit, Deductible, EffectiveDate, TermMonths
+  Endorse   (singleton)  Description, NewLimit
+  Cancel    (singleton)  CancelDate
+  Detail    (table)      Name, Value  (one row per column of the policy row)
+
+Actions: Search, Detail, Quote, Bind, Endorse, Cancel, Reinstate, Renew
+Gateway calls: searchPolicies, getPolicy, quote, bindPolicy, endorsePolicy (endorse), cancelPolicy, reinstatePolicy,
+               renewPolicy

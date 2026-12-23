@@ -1,0 +1,23 @@
+DESIGN MARKUP, NOT COMPILED. Layout description for WorkflowView.
+
+Root: TabSet, two tabs. Visible when Ui.SignedIn = true.
+
+Tab "Tasks"
+  Button  "Load my tasks"        onAction LoadTasks
+  Table   Tasks                  lead selection on
+  Button  "Complete selected"    onAction CompleteTask, enabled Ui.SubmitEnabled
+  Section "New task" (bound to NewTask)
+    InputField Title
+    DropDown   AssignedRole      role codes (optional)
+    InputField AssignedUser      username (optional)
+    InputField DueDate           yyyy-MM-dd
+    DropDown   RefType           optional reference type
+    InputField RefId             optional numeric
+    Button "Create task"         onAction CreateTask, enabled Ui.SubmitEnabled
+
+Tab "Notifications"
+  Button  "Load notifications"   onAction LoadNotifications
+  Table   Notifications          lead selection on; read_flag column shows Y or N
+  Button  "Mark selected as read" onAction MarkRead
+
+Duplicate submission: ViewSupport.run() blocks a re-entrant call and sets Ui.SubmitEnabled = false during the call.

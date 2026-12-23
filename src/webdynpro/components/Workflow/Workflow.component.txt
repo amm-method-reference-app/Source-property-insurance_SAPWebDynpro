@@ -1,0 +1,18 @@
+DESIGN MARKUP, NOT COMPILED. Plain-text component descriptor summary for NWDS. Not valid NWDS XML.
+
+Component:        Workflow
+Package:          com.pi.wd.workflow
+Component controller: WorkflowComponent (WorkflowComponent.java)
+Public interface (IPublicWorkflow): setSession(UiSession), getSession()
+Windows:          WorkflowWindow (plugs WorkflowView)
+Views:            WorkflowView
+Library needed:   com.pi.web and com.pi.* (back end)
+
+Context of WorkflowView:
+  Ui             (singleton)  SubmitEnabled boolean, SignedIn boolean
+  Tasks          (table)      id, title, assigned_role, assigned_user, due_date, ref_type, ref_id, created_by, created_at
+  NewTask        (singleton)  Title, AssignedRole, AssignedUser, DueDate, RefType, RefId
+  Notifications  (table)      id, message, read_flag, created_at
+
+Actions: LoadTasks, CreateTask, CompleteTask, LoadNotifications, MarkRead
+Gateway calls: openTasks, createTask, completeTask, notificationsForMe, markNotificationRead

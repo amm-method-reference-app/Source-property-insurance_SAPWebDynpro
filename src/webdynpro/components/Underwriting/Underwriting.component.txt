@@ -1,0 +1,23 @@
+DESIGN MARKUP, NOT COMPILED. Plain-text component descriptor summary for NWDS. Not valid NWDS XML.
+
+Component:        Underwriting
+Package:          com.pi.wd.underwriting
+Component controller: UnderwritingComponent (UnderwritingComponent.java)
+Public interface (IPublicUnderwriting): setSession(UiSession), getSession()
+Windows:          UnderwritingWindow (plugs UnderwritingView)
+Views:            UnderwritingView
+Library needed:   com.pi.web and com.pi.* (back end)
+
+Context of UnderwritingView:
+  Ui             (singleton)  SubmitEnabled boolean, SignedIn boolean
+  Referrals      (table)      id, policy_no, coverage_limit_cents, reason, status, created_at
+  Decision       (singleton)  Note String
+  Moratoria      (table)      id, territory_code, start_date, end_date, reason, created_by
+  NewMoratorium  (singleton)  Territory, StartDate, EndDate, Reason
+  Risk           (singleton)  PropertyId String
+  Risk detail    (table)      Name, Value
+  Worksheet      (singleton)  PolicyId String
+  Worksheet detail (table)    Name, Value
+
+Actions: LoadReferrals, Approve, Decline, LoadMoratoria, CreateMoratorium, EvaluateRisk, Worksheet
+Gateway calls: openReferrals, decideReferral, listMoratoria, createMoratorium, evaluateRisk, worksheet

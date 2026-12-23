@@ -1,0 +1,28 @@
+DESIGN MARKUP, NOT COMPILED. Layout description for PoliciesView.
+
+Root: TransparentContainer, MatrixLayout, 2 columns. Shown when Ui.SignedIn = true.
+
+Section "Find policies"
+  DropDown    Status      bind Search.Status; blank plus the policy status codes
+  InputField  Text        bind Search.Text
+  Button      "Search"    onAction Search, enabled Ui.SubmitEnabled
+  Table       Policies    bound to node Policies; lead selection on
+  Button      "Show detail"  onAction Detail
+
+Section "Quote" (bound to Quote)
+  InputField  PropertyId, Limit, Deductible, EffectiveDate (yyyy-MM-dd), TermMonths
+  Button      "Quote"     onAction Quote, enabled Ui.SubmitEnabled
+
+Section "Selected policy actions" (act on the lead-selected row of Policies)
+  Button      "Bind"      onAction Bind, enabled Ui.SubmitEnabled
+  Section "Endorse" (bound to Endorse): Description, NewLimit; Button "Endorse" onAction Endorse
+  Section "Cancel" (bound to Cancel): CancelDate (optional yyyy-MM-dd); Button "Cancel policy" onAction Cancel
+  Button      "Reinstate" onAction Reinstate
+  Button      "Renew"     onAction Renew
+
+Section "Policy detail"
+  Table       Detail      bound to node Detail; columns Name and Value; read-only
+
+Messages go to the Shell message area through the component message manager.
+Duplicate submission: ViewSupport.run() blocks re-entry and sets Ui.SubmitEnabled = false during the call. The back
+end checks state (for example, binding a policy that is not QUOTED) and rejects a second attempt.

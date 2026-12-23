@@ -1,0 +1,35 @@
+DESIGN MARKUP, NOT COMPILED. Layout description for CustomersView.
+
+Root: TransparentContainer, MatrixLayout, 2 columns. Enabled only when Ui.SignedIn = true (else a note: "Sign in first").
+
+Section "Find customers"
+  InputField      Text                        bind Search.Text
+  Button          "Search"                    onAction Search        enabled Ui.SubmitEnabled
+  Table           Customers                   rows bound to node Customers, lead selection on
+                                              columns: customer_no, full_name, email, phone, status
+  Button          "Open selected"             onAction Select        enabled Ui.SubmitEnabled
+
+Section "Edit customer"  (bound to EditCustomer)
+  TextView        Id                          read-only
+  InputField      FullName                    bind EditCustomer.FullName
+  InputField      Email                       bind EditCustomer.Email
+  InputField      Phone                       bind EditCustomer.Phone
+  DropDown        Status                      bind EditCustomer.Status; choices as allowed by the customer status
+                                              check constraint in db/schema.sql
+  Button          "Save"                      onAction Save          enabled Ui.SubmitEnabled
+
+Section "Properties"
+  Table           Properties                  bound to node Properties; columns as listed in the context above
+  Section "Add property" (bound to NewProperty)
+    InputField AddressLine, Postcode, Territory, Construction, YearBuilt, ReplacementCost
+    CheckBox   FloodZone
+    Button     "Add property" onAction AddProperty  enabled Ui.SubmitEnabled
+  Note: Territory and Construction are dropdowns that list the territory and construction codes in rating_factor.
+
+Section "Policy history"
+  Table           History                     bound to node History
+  Button          "Reload history"            onAction LoadHistory  enabled Ui.SubmitEnabled
+
+Messages: ViewSupport reports to the component message manager, shown in the Shell message area.
+Duplicate submission: ViewSupport.run() sets Ui.SubmitEnabled = false during the call and rejects a re-entrant call.
+The back end rejects duplicate customers (same email or name) on its own.

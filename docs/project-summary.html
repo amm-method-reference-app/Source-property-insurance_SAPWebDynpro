@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project summary - Property Insurance, SAP Web Dynpro (UI-M049)</title>
+<style>
+  body { margin: 0; padding: 20px 0; background: #d9d9d9; font-family: Arial, Helvetica, sans-serif; color: #222; font-size: 14px; line-height: 1.45; }
+  .col { width: 1000px; margin: 0 auto; background: #f2f2f2; border: 1px solid #b5b5b5; }
+  header { background: #1f3a5f; color: #fff; padding: 22px 28px; }
+  header h1 { margin: 0 0 6px 0; font-size: 24px; }
+  header p { margin: 0; font-size: 13px; color: #d6e2f2; }
+  section { padding: 14px 28px; border-bottom: 1px solid #cfcfcf; }
+  h2 { font-size: 16px; margin: 4px 0 8px 0; color: #1f3a5f; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; background: #fff; }
+  th, td { border: 1px solid #bdbdbd; padding: 5px 8px; text-align: left; vertical-align: top; font-size: 13px; }
+  th { background: #dfe6ef; }
+  td.num, th.num { text-align: right; }
+  .v { color: #1a6b2e; font-weight: bold; }
+  .s { color: #8a5a00; font-weight: bold; }
+  .n { color: #a02020; font-weight: bold; }
+  .note { background: #fff7dc; border: 1px solid #e2cf86; padding: 8px 12px; margin: 8px 0; }
+  footer { padding: 12px 28px; font-size: 12px; color: #555; }
+  ul { margin: 4px 0 4px 20px; padding: 0; }
+</style>
+</head>
+<body>
+<div class="col">
+<header>
+  <h1>Property Insurance Management - SAP Web Dynpro</h1>
+  <p>Screenshot-matrix row UI-M049 | UI / Front end, enterprise UI stack | SAP Web Dynpro, era 2005-2015 | synthetic data only | no commit (not a git repository)</p>
+</header>
+
+<section>
+  <h2>What is and is not run</h2>
+  <div class="note">This host has no SAP NetWeaver, no ABAP, no NWDS or Eclipse and no SAP JDK. The Web Dynpro layer is
+  <b>source-complete and not run</b>. The back end beneath it was built and run for real. The migration column
+  (React/Angular, SAP Fiori, Salesforce LWC) was not built.</div>
+  <table>
+    <tr><th>Part</th><th>Result</th><th>Label</th></tr>
+    <tr><td>Back end, 32 Java files, Java 6 language level, Derby 10.8.3.0, JDK 1.8.0_514</td><td>Compiled, exit 0</td><td class="v">Verified by execution</td></tr>
+    <tr><td>JUnit, 17 test classes</td><td>OK (190 tests), 220.764 s</td><td class="v">Verified by execution</td></tr>
+    <tr><td>Command-line init, seed, five jobs, report, info, restart persistence, refusal paths</td><td>All as expected</td><td class="v">Verified by execution</td></tr>
+    <tr><td>Web Dynpro Java, 31 files: syntax parse</td><td>0 syntax errors</td><td class="s">Statically checked</td></tr>
+    <tr><td>Web Dynpro gateway classes without SAP imports (3)</td><td>Compiled, exit 0</td><td class="v">Verified by execution</td></tr>
+    <tr><td>Web Dynpro adapter and 26 view or component classes</td><td>Cannot compile without the SAP runtime (52 unresolved SAP symbols, no other errors)</td><td class="n">Not run</td></tr>
+    <tr><td>NetWeaver deployment, browser UI, screenshots, load, concurrency</td><td>Nothing available or no test exists</td><td class="n">Not run</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Size (node scripts/loc.js, after the last edit)</h2>
+  <table>
+    <tr><th>Group</th><th class="num">Files</th><th class="num">Physical lines</th><th class="num">Code lines</th></tr>
+    <tr><td>Application</td><td class="num">32</td><td class="num">5,830</td><td class="num">4,995</td></tr>
+    <tr><td>Tests</td><td class="num">17</td><td class="num">3,947</td><td class="num">3,527</td></tr>
+    <tr><td><b>Application + tests</b></td><td class="num">49</td><td class="num">9,777</td><td class="num"><b>8,522</b></td></tr>
+    <tr><td>Web Dynpro Java (separate)</td><td class="num">31</td><td class="num">3,276</td><td class="num">2,351</td></tr>
+    <tr><td>Web Dynpro design notes, text (separate)</td><td class="num">27</td><td class="num">797</td><td class="num">666</td></tr>
+    <tr><td>SQL schema</td><td class="num">1</td><td class="num">515</td><td class="num">442</td></tr>
+    <tr><td>Scripts</td><td class="num">4</td><td class="num">358</td><td class="num">305</td></tr>
+    <tr><td>Configuration</td><td class="num">1</td><td class="num">10</td><td class="num">5</td></tr>
+  </table>
+  <p>Target 8,500-11,500 application and test lines. Measured 8,522: inside the range, 22 lines above the minimum.</p>
+</section>
+
+<section>
+  <h2>Synthetic data (as-of 2026-12-22)</h2>
+  <table>
+    <tr><th>Item</th><th class="num">Target</th><th class="num">Seeded</th><th class="num">After jobs</th></tr>
+    <tr><td>Users</td><td class="num">10+</td><td class="num">13</td><td class="num">13</td></tr>
+    <tr><td>Customers</td><td class="num">100+</td><td class="num">120</td><td class="num">120</td></tr>
+    <tr><td>Policies</td><td class="num">150+</td><td class="num">170</td><td class="num">180</td></tr>
+    <tr><td>Related operational records (14 tables, audit excluded)</td><td class="num">500+</td><td class="num">1,585</td><td class="num">not recounted</td></tr>
+    <tr><td>Audit log rows (separate)</td><td class="num">-</td><td class="num">2,157</td><td class="num">2,279</td></tr>
+  </table>
+  <p>Batch jobs (as-of 2026-12-22): EXPIRATION 16, RENEWAL 10, PAYMENT 80, FRAUD 39, RESERVE 0 processed; 0 failed items.</p>
+</section>
+
+<section>
+  <h2>Stack</h2>
+  <ul>
+    <li>Intended: SAP Web Dynpro for Java on NetWeaver AS Java 7.0x, authored in NWDS, Java 5/6 era. Not available here.</li>
+    <li>Used here: Java 6 syntax compiled by Temurin 1.8.0_514 (a host choice, not era-accurate), Apache Derby 10.8.3.0 embedded, JUnit 4.12, Node v24.18.0, Windows PowerShell 5.1.</li>
+    <li>Passwords: PBKDF2WithHmacSHA1, 20,000 iterations, per-user 16-byte salt. Authorization is checked in the services, never in the UI.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Disclosures and gaps</h2>
+  <ul>
+    <li>The web-search tool returned HTTP 400 once; research continued with direct page fetches, and several SAP help pages were unreadable. Web Dynpro-specific API names are therefore marked unverified (36 places).</li>
+    <li>No concurrency test; no browser or accessibility test; reset deletion and backup not run; only EXPIRATION has a repeat-run test.</li>
+    <li>Six back-end job-internal methods have no gateway method; the Operations screen reaches them through the job service.</li>
+    <li>Tool folder outside the project: <code>_tools-sapwebdynpro</code> (JDK, Derby, JUnit, Hamcrest), hashes in BUILD_AND_RUN.md.</li>
+    <li>Application-level checks cannot stop someone with direct write access to the database files.</li>
+  </ul>
+</section>
+
+<footer>Figures taken from the final run on 2026-12-22. See STATUS.md for the full check list.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+DESIGN MARKUP, NOT COMPILED. Layout description for DocumentsView.
+
+Root: TabSet, three tabs. Visible when Ui.SignedIn = true.
+
+Tab "Upload"
+  DropDown    Upload.OwnerType      CUSTOMER, POLICY, CLAIM
+  InputField  Upload.OwnerId        numeric id of the owner record
+  DropDown    Upload.ContentType    application/pdf, text/plain, image/png
+  FileUpload  bound to Upload.Data (binary), file name to Upload.FileName; maximum size property 2000000 bytes
+  Button      "Upload"              onAction Upload, enabled Ui.SubmitEnabled
+  Note: the size limit is 2,000,000 bytes. AppGateway also refuses larger files with a clear message. The back end
+  enforces the configured maximum (never above 2,000,000), the content type list, the PNG file signature and valid
+  UTF-8 for text/plain.
+
+Tab "Documents"
+  DropDown    Owner.Type            CUSTOMER, POLICY, CLAIM
+  InputField  Owner.Id              numeric
+  Button      "List"                onAction List
+  Table       Documents             lead selection on
+  Button      "Prepare download"    onAction Download
+  FileDownload  bound to Download.Data, Download.FileName, Download.ContentType (visible when Data is not empty)
+
+Tab "Correspondence"
+  InputField  Correspondence.PolicyId
+  DropDown    Correspondence.TemplateCode   codes from correspondence_template
+  Button      "Generate"            onAction Generate, enabled Ui.SubmitEnabled
+  Button      "Show correspondence" onAction ListCorrespondence
+  Table       CorrespondenceList
+
+Duplicate submission: ViewSupport.run() blocks a re-entrant call and sets Ui.SubmitEnabled = false during the call.
+After a successful upload the binary attribute and file name are cleared, so a repeat click fails validation.

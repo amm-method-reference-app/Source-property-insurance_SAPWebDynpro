@@ -1,0 +1,24 @@
+DESIGN MARKUP, NOT COMPILED. Plain-text component descriptor summary for NWDS. Not valid NWDS XML.
+
+Component:        Reports
+Package:          com.pi.wd.reports
+Component controller: ReportsComponent (ReportsComponent.java)
+Public interface (IPublicReports): setSession(UiSession), getSession()
+Windows:          ReportsWindow (plugs ReportsView)
+Views:            ReportsView
+Library needed:   com.pi.web and com.pi.* (back end)
+
+Context of ReportsView:
+  Ui             (singleton)  SubmitEnabled boolean, SignedIn boolean
+  Filter         (singleton)  Status, FromDate, ToDate (yyyy-MM-dd)
+  ReportList     (table)      Name, Description (filled in wdDoInit)
+  PolicyRows     (table)      policy_no, customer_name, status, coverage_limit_cents, annual_premium_cents,
+                              effective_date, expiry_date
+  ClaimRows      (table)      claim_no, policy_no, loss_date, cause, status, reserve, paid, recovery
+  AgingRows      (table)      bucket, invoice_count, outstanding_cents
+  CommissionRows (table)      agent_username, policy_count, commission_cents, rate_bp
+  Csv            (singleton)  Text (multi-line, read only)
+
+Actions: RunSelected, ExportCsv
+Gateway calls: policyReport, claimsReport, agingReport, commissionReport, exportCsv
+Report names: POLICIES, CLAIMS, AGING, COMMISSIONS

@@ -1,0 +1,20 @@
+DESIGN MARKUP, NOT COMPILED. Plain-text component descriptor summary for NWDS. Not valid NWDS XML.
+
+Component:        Reinsurance
+Package:          com.pi.wd.reinsurance
+Component controller: ReinsuranceComponent (ReinsuranceComponent.java)
+Public interface (IPublicReinsurance): setSession(UiSession), getSession()
+Windows:          ReinsuranceWindow (plugs ReinsuranceView)
+Views:            ReinsuranceView
+Library needed:   com.pi.web and com.pi.* (back end)
+
+Context of ReinsuranceView:
+  Ui           (singleton)  SubmitEnabled boolean, SignedIn boolean
+  Treaties     (table)      id, treaty_code, name, capacity_cents, ceded_cents, remaining_cents, utilisation_bp,
+                            cession_bp, effective_from, effective_to, active
+  NewTreaty    (singleton)  Code, Name, Capacity, CessionBp, EffectiveFrom, EffectiveTo
+  Cessions     (table)      id, policy_no, ceded_cents, created_at
+  Utilisation  (table)      Name, Value
+
+Actions: LoadTreaties, CreateTreaty, Activate, Deactivate, ShowCessions
+Gateway calls: listTreaties, createTreaty, setTreatyActive, cessionsForTreaty, treatyUtilisation

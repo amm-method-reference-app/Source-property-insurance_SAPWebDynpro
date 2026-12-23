@@ -1,0 +1,27 @@
+DESIGN MARKUP, NOT COMPILED. Layout description for ShellView and ShellWindow.
+
+Overall page (MatrixLayout, three rows)
+
+Row 1: Header
+  Caption "Property Insurance"
+  Button  "Refresh menu"         onAction Refresh
+
+Row 2: Body, two columns
+  Left column: navigation
+    Table  Menu                  one visible column (Label), lead selection on, onLeadSelect action OpenArea.
+                                 Alternatively a TabStrip or a Tree; the data is the same.
+    When Ui.SignedIn is false the Menu is empty and only the Login area is shown.
+  Right column: content
+    ViewContainerUIElement hosting the plugged view of the chosen area component. Navigation.Target selects it.
+    On first load and after logout the container shows the Login view.
+    While the user must change the password the container is forced to Login (change-password fields).
+
+Row 3: Status bar and messages
+  Table Status (one row)        Connection ("Connected" or "Database not available"), User, Role
+  MessageArea                   the standard Web Dynpro message area; ViewSupport reports success, warning and error
+                                texts there. Error texts are the back end's user messages; stack traces are never shown.
+
+Entries are shown or hidden from the permissions of the signed-in user. This is a convenience only: the back end checks
+every call and answers "denied" for anything the user may not do.
+
+Sign-out lives in the Login view (Logout button) and calls the gateway, which ends the session token.

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Token usage and time - Property Insurance, SAP Web Dynpro (UI-M049)</title>
+<style>
+  body { margin: 0; padding: 20px 0; background: #d9d9d9; font-family: Arial, Helvetica, sans-serif; color: #222; font-size: 14px; line-height: 1.45; }
+  .col { width: 1000px; margin: 0 auto; background: #f2f2f2; border: 1px solid #b5b5b5; }
+  header { background: #5a2d63; color: #fff; padding: 22px 28px; }
+  header h1 { margin: 0 0 6px 0; font-size: 24px; }
+  header p { margin: 0; font-size: 13px; color: #e6d3ea; }
+  section { padding: 14px 28px; border-bottom: 1px solid #cfcfcf; }
+  h2 { font-size: 16px; margin: 4px 0 8px 0; color: #5a2d63; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; background: #fff; }
+  th, td { border: 1px solid #bdbdbd; padding: 5px 8px; text-align: left; vertical-align: top; font-size: 13px; }
+  th { background: #eadcee; }
+  td.num, th.num { text-align: right; }
+  .note { background: #fff7dc; border: 1px solid #e2cf86; padding: 8px 12px; margin: 8px 0; }
+  footer { padding: 12px 28px; font-size: 12px; color: #555; }
+  ul { margin: 4px 0 4px 20px; padding: 0; }
+</style>
+</head>
+<body>
+<div class="col">
+<header>
+  <h1>Token usage and time</h1>
+  <p>UI-M049 | Property Insurance, SAP Web Dynpro | measured on 2026-12-22</p>
+</header>
+
+<section>
+  <h2>Telemetry status</h2>
+  <div class="note"><b>Billing-level token telemetry is unavailable for this session.</b> The app reports that plan limits do not
+  apply because inference goes through the organization's own provider, so there is no plan usage figure to quote. No
+  total token count or cost is stated here, because none could be measured. Figures below are only the ones the
+  environment exposed.</div>
+</section>
+
+<section>
+  <h2>Time</h2>
+  <table>
+    <tr><th>Item</th><th class="num">Value</th><th>Source</th></tr>
+    <tr><td>Session start (first recorded message)</td><td class="num">05:16:59 UTC</td><td>Session transcript timestamp</td></tr>
+    <tr><td>Host clock when the last check ran</td><td class="num">06:59:45 UTC</td><td>Host clock</td></tr>
+    <tr><td>Elapsed wall-clock time, session start to the last check</td><td class="num">about 1 h 43 min</td><td>Difference of the two times above</td></tr>
+    <tr><td>Web Dynpro source writer (background helper)</td><td class="num">39.2 min (2,354,978 ms)</td><td>Helper's own completion notice; it ran alongside the work above</td></tr>
+    <tr><td>Full JUnit suite, 190 tests</td><td class="num">220.764 s</td><td>JUnit output</td></tr>
+    <tr><td>Clean build plus suite, as run by build.ps1</td><td class="num">225 s</td><td>Stopwatch around the script</td></tr>
+  </table>
+  <p>Time spent waiting for the helper overlaps with other work, so the parts do not add up to the elapsed time. The
+  session was also continued after a context summary; the elapsed figure spans the whole transcript.</p>
+</section>
+
+<section>
+  <h2>Tokens (only what was exposed)</h2>
+  <table>
+    <tr><th>Item</th><th class="num">Value</th><th>Source</th></tr>
+    <tr><td>Web Dynpro source writer, tokens</td><td class="num">102,169</td><td>Helper's completion notice (its own count)</td></tr>
+    <tr><td>Web Dynpro source writer, tool calls</td><td class="num">152</td><td>Helper's completion notice</td></tr>
+    <tr><td>Context window in use by this session when measured</td><td class="num">112,827 of 200,000 (56%)</td><td>Session usage report, after the earlier context was summarized</td></tr>
+    <tr><td>Total input and output tokens, whole session</td><td class="num">not available</td><td>No measurement; transcript fields are per message and not de-duplicated, so they were not summed</td></tr>
+    <tr><td>Cost</td><td class="num">not available</td><td>No pricing or billing data exposed</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>How to read this</h2>
+  <ul>
+    <li>The helper's token figure covers only its own work. The main session's earlier context was summarized, so the context-window figure is not a total.</li>
+    <li>No estimate has been substituted for the missing totals.</li>
+    <li>Compare with docs/project-summary.html, which has a different header colour and the build results.</li>
+  </ul>
+</section>
+
+<footer>Figures taken on 2026-12-22. Anything marked not available was not measurable here.</footer>
+</div>
+</body>
+</html>

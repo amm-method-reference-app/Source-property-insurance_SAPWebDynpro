@@ -1,0 +1,36 @@
+DESIGN MARKUP, NOT COMPILED. Layout description for ClaimsView.
+
+Root: TransparentContainer, TabSet with four tabs. Visible when Ui.SignedIn = true.
+
+Tab "Search and open"
+  DropDown    Search.Status (blank plus claim status codes OPEN, FRAUD_REVIEW, SETTLED, CLOSED)
+  InputField  Search.Text
+  Button      "Search"          onAction Search
+  Table       Claims            lead selection on; columns as listed in Claims.component.txt
+  Button      "Open claim"      onAction Open
+  Table       Detail            Name, Value (claim detail, including reserve and paid cents)
+
+Tab "File and manage"  (acts on the lead-selected claim in Claims)
+  Section "File FNOL": Fnol.PolicyId, LossDate (yyyy-MM-dd), CauseCode (dropdown), Description; Button "File claim"
+  Button "Assign"    with InputField Assign.Username (dropdown of active users)
+  Section "Activity": InputField ActivityNote.Note, Button "Add activity", Table Activities
+  Section "Reserve": InputField Reserve.Amount, Button "Set reserve"
+  Section "Fraud": InputField FraudNote.Note, Button "Flag for fraud" and Button "Clear fraud flag"
+  Section "Recovery": Recovery.Source, Recovery.Amount, Button "Record recovery"
+  Button "Settle" and Button "Close"
+
+Tab "Payments"
+  Section "Request payment": PaymentRequest.Payee, PaymentRequest.Amount, Button "Request payment"
+  Table   Payments        rows of the selected claim; lead selection on
+  InputField PaymentRequest.Reason  (used for rejection)
+  Button  "Approve selected"  onAction ApprovePayment   (shown only when the Shell reports CLAIM_PAY_APPROVE)
+  Button  "Reject selected"   onAction RejectPayment
+  Button  "Load pending payments" onAction PendingPayments
+  Table   PendingPayments  across all claims
+
+Tab "Activity" is folded into the Activities table on the File and manage tab.
+
+Note for the user: the approver cannot approve a payment they requested (the back end enforces this). The layout
+does not hide the button for that case.
+
+Duplicate submission: ViewSupport.run() blocks a re-entrant call and sets Ui.SubmitEnabled = false during the call.

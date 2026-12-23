@@ -1,0 +1,32 @@
+DESIGN MARKUP, NOT COMPILED. Plain-text component descriptor summary for NWDS. Not valid NWDS XML.
+
+Component:        Claims
+Package:          com.pi.wd.claims
+Component controller: ClaimsComponent (ClaimsComponent.java)
+Public interface (IPublicClaims): setSession(UiSession), getSession()
+Windows:          ClaimsWindow (plugs ClaimsView)
+Views:            ClaimsView
+Library needed:   com.pi.web and com.pi.* (back end)
+
+Context of ClaimsView:
+  Ui              (singleton)  SubmitEnabled boolean, SignedIn boolean
+  Search          (singleton)  Status String, Text String
+  Claims          (table)      id, claim_no, policy_no, loss_date, cause_code, status, reserve_cents, paid_cents,
+                               recovery_cents, assigned_to
+  Fnol            (singleton)  PolicyId, LossDate, CauseCode, Description
+  Assign          (singleton)  Username
+  ActivityNote    (singleton)  Note
+  Activities      (table)      id, activity_type, note, actor, created_at
+  Reserve         (singleton)  Amount
+  PaymentRequest  (singleton)  Payee, Amount, Reason
+  Payments        (table)      id, payee, amount_cents, status, requested_by, approved_by, created_at, paid_at
+  PendingPayments (table)      id, claim_no, payee, amount_cents, requested_by, created_at
+  FraudNote       (singleton)  Note
+  Recovery        (singleton)  Source, Amount
+  Detail          (table)      Name, Value
+
+Actions: Search, Open, FileFnol, Assign, AddActivity, SetReserve, RequestPayment, ApprovePayment, RejectPayment,
+         PendingPayments, FlagFraud, ClearFraud, Recovery, Settle, Close
+Gateway calls: searchClaims, getClaim, claimActivities, claimPayments, fileClaim, assignClaim, addClaimActivity,
+               setReserve, requestPayment, approvePayment, rejectPayment, pendingPayments, flagFraud, clearFraud,
+               recordRecovery, settleClaim, closeClaim

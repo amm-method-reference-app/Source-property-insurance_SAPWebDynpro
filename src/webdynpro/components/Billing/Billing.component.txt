@@ -1,0 +1,24 @@
+DESIGN MARKUP, NOT COMPILED. Plain-text component descriptor summary for NWDS. Not valid NWDS XML.
+
+Component:        Billing
+Package:          com.pi.wd.billing
+Component controller: BillingComponent (BillingComponent.java)
+Public interface (IPublicBilling): setSession(UiSession), getSession()
+Windows:          BillingWindow (plugs BillingView)
+Views:            BillingView
+Library needed:   com.pi.web and com.pi.* (back end)
+
+Context of BillingView:
+  Ui            (singleton)  SubmitEnabled boolean, SignedIn boolean
+  OpenInvoices  (table)      id, invoice_no, policy_no, amount_cents, paid_cents, due_date, status
+  Receipt       (singleton)  Amount, ReceivedDate
+  Policy        (singleton)  Id String
+  Balance       (table)      Name, Value (invoiced, paid, refunds, outstanding, net_paid)
+  Refund        (singleton)  Amount
+  PaymentPlan   (singleton)  Installments String
+  Transactions  (table)      id, txn_ref, txn_type, amount_cents, status, entered_by, approved_by, received_date, created_at
+  RefundTxn     (singleton)  unused placeholder; the selected transaction comes from Transactions
+
+Actions: LoadOpenInvoices, Receipt, LoadBalance, RequestRefund, ApproveRefund, RejectRefund, CreatePlan
+Gateway calls: openInvoices, recordReceipt, balance, transactions, requestRefund, approveRefund, rejectRefund,
+               createPaymentPlan

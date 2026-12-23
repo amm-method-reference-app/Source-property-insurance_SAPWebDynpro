@@ -1,0 +1,28 @@
+DESIGN MARKUP, NOT COMPILED. Plain-text component descriptor summary for NWDS. Not valid NWDS XML.
+
+Component:        Shell (root application component)
+Package:          com.pi.wd.shell
+Component controller: ShellComponent (ShellComponent.java), implements SessionAware and SessionListener
+Public interface (IPublicShell): setSession(UiSession), getSession()
+Windows:          ShellWindow. Embeds a ViewContainer; the plug target is chosen from Navigation.Target.
+Views:            ShellView (menu, status bar, messages)
+Used components:  Login, Customers, Policies, Underwriting, Claims, Billing, Reinsurance, Documents, Workflow,
+                  Reports, Administration, Operations
+Library needed:   com.pi.web and com.pi.* (back end)
+
+Context of ShellView:
+  Ui          (singleton)  SubmitEnabled boolean, SignedIn boolean
+  Menu        (table)      Area, Label (rebuilt from the session permissions; display convenience only)
+  Status      (table)      Connection, User, Role (one row)
+  Navigation  (singleton)  Target (name of the area to show: Login, Customers, ...)
+
+Wiring: Login is given the Shell as its SessionListener (LoginComponent.setListener). When the session changes,
+ShellComponent.sessionChanged() calls setSession() on every area registered with register(). Areas never read a
+session from anywhere else.
+
+Menu mapping (any one permission shows the entry; the back end still checks each call):
+  Customers CUSTOMER_READ; Policies POLICY_READ; Underwriting UNDERWRITE or POLICY_READ; Claims CLAIM_READ;
+  Billing BILLING_READ; Reinsurance REPORT_READ; Documents DOCUMENT_READ; Workflow WORKFLOW_WRITE;
+  Reports REPORT_READ; Administration ADMIN_USERS, ADMIN_CONFIG, AUDIT_READ or SYSTEM_INFO; Operations JOB_RUN.
+
+Actions: Refresh, OpenArea

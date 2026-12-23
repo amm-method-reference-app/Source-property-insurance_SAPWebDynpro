@@ -1,0 +1,25 @@
+DESIGN MARKUP, NOT COMPILED. Layout description for BillingView.
+
+Root: TransparentContainer, TabSet with three tabs. Visible when Ui.SignedIn = true.
+
+Tab "Receipts"
+  Button  "Load open invoices"  onAction LoadOpenInvoices
+  Table   OpenInvoices           lead selection on; columns as in Billing.component.txt
+  InputField Receipt.Amount      "Amount received" (currency units)
+  InputField Receipt.ReceivedDate  yyyy-MM-dd
+  Button  "Post receipt against selected invoice"  onAction Receipt, enabled Ui.SubmitEnabled
+
+Tab "Policy finance"
+  InputField Policy.Id           policy id
+  Button  "Load balance and transactions"  onAction LoadBalance
+  Table   Balance                Name, Value
+  Table   Transactions           lead selection on
+  Section "Refund": Refund.Amount; Button "Request refund" onAction RequestRefund
+  Button  "Approve selected refund"  onAction ApproveRefund
+  Button  "Reject selected refund"   onAction RejectRefund
+  Note: approve and reject show only for rows in PENDING_APPROVAL and only when the Shell reports REFUND_APPROVE.
+  Section "Payment plan": PaymentPlan.Installments (2 to 12); Button "Create plan" onAction CreatePlan
+
+Money display: amounts are shown as cents formatted to two decimals by WdAdapter.display.
+
+Duplicate submission: ViewSupport.run() blocks a re-entrant call and sets Ui.SubmitEnabled = false during the call.

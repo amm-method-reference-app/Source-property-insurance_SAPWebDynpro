@@ -1,0 +1,29 @@
+DESIGN MARKUP, NOT COMPILED. Layout description for UnderwritingView.
+
+Root: TransparentContainer, TabSet with four tabs. Visible when Ui.SignedIn = true.
+
+Tab "Referrals"
+  Button  "Load open referrals"  onAction LoadReferrals
+  Table   Referrals              node Referrals, lead selection on
+  InputField  Decision.Note      "Note (required for a decision)"
+  Button  "Approve"              onAction Approve, enabled Ui.SubmitEnabled
+  Button  "Decline"              onAction Decline, enabled Ui.SubmitEnabled
+  Note: the back end rejects decisions on referrals that are not OPEN.
+
+Tab "Moratoria"
+  Button  "Load"                 onAction LoadMoratoria
+  Table   Moratoria              node Moratoria
+  Form    NewMoratorium          Territory (dropdown of rating_factor territories), StartDate, EndDate (yyyy-MM-dd), Reason
+  Button  "Create moratorium"    onAction CreateMoratorium, enabled Ui.SubmitEnabled
+
+Tab "Risk evaluation"
+  InputField  Risk.PropertyId    numeric
+  Button  "Evaluate"             onAction EvaluateRisk
+  Table   Risk detail            Name, Value (territory, construction, year built, flood zone, base rate, 5-year claims)
+
+Tab "Worksheet"
+  InputField  Worksheet.PolicyId numeric
+  Button  "Build worksheet"      onAction Worksheet
+  Table   Worksheet detail       Name, Value (stored premium, re-rated premium, referral limit, requires referral)
+
+Duplicate submission: ViewSupport.run() blocks a re-entrant call and sets Ui.SubmitEnabled = false during the call.
